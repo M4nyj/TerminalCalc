@@ -5,39 +5,36 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class TerminalCalc {
-    public static void main(String[] agrs){
+    public static void main(String[] args){
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        String input;
-        char operator;
+        String opInput;
+        char operator = 0;
         double operand1, operand2, result = 0;
         try {
-            operand1 = getOperator(br, "Input the number: ");
+            operand1 = readOperand(br, "Input the number: ");
 
             do {
                 System.out.print("Enter operator (+ - * / ^ %): ");
-                operator = br.readLine().charAt(0);
+                opInput = br.readLine();
 
-                if (!isOperator(operator)){
+                if (opInput == null || opInput.trim().length() != 1 || !isOperator(opInput.trim().charAt(0))){
                     System.out.println("Invalid Operator, please try again");
+                }
+                else{
+                    operator = opInput.trim().charAt(0);
                 }
             } while (!isOperator(operator));
 
-            operand2 = getOperator(br, "Input the second number: ");
+            operand2 = readOperand(br, "Input the second number: ");
 
-            try {
-                switch (operator) {
-                    case '+': result = operand1 + operand2; break;
-                    case '-': result = operand1 - operand2; break;
-                    case '*': result = operand1 * operand2; break;
-                    case '/': result = operand1 / operand2; break;
-                    case '^': result = Math.pow(operand1, operand2); break;
-                    case '%': result = operand1 % operand2; break;
-                    default: System.out.println("Cannot find operation"); break;
-                }
-            }
-            catch (ArithmeticException e){
-                System.out.println("attempt to divide by zero");
-                return;
+            switch (operator) {
+                case '+': result = operand1 + operand2; break;
+                case '-': result = operand1 - operand2; break;
+                case '*': result = operand1 * operand2; break;
+                case '/': result = operand1 / operand2; break;
+                case '^': result = Math.pow(operand1, operand2); break;
+                case '%': result = operand1 % operand2; break;
+                default: System.out.println("Cannot find operation"); break;
             }
 
             System.out.println(operand1 + " " + Character.toString(operator) + " " + operand2 + " = " + result);
@@ -47,7 +44,7 @@ public class TerminalCalc {
         }
     }
 
-    private static double getOperator(BufferedReader br, String inputTitle){
+    private static double readOperand(BufferedReader br, String inputTitle) throws IOException{
         String input;
         Double res = null;
         do {
@@ -58,9 +55,6 @@ public class TerminalCalc {
             }
             catch (NumberFormatException e){
                 System.out.println("Invalid Number Format, please try again");
-            }
-            catch (IOException e){
-                System.out.println("IO Error happened: " + e);
             }
         } while (res == null);
         return res;
