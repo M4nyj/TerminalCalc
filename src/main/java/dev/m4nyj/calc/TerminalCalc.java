@@ -1,4 +1,4 @@
-package org.example;
+package dev.m4nyj.calc;
 
 import java.io.BufferedReader;
 import java.io.IOException;
