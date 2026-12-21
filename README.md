@@ -10,6 +10,7 @@
 This calculator isn't complex, but it can easily deal with input errors. if you enter letter instead of numbers program will ask you to reenter number until you enter actually a number. it works the same for operands and operator, so it won't just break during runtime.
 
 <h3>EXAMPLE</h3>
+
 ```
 Input the number: 5.003
 Enter operator (+ - * / ^ %): *
